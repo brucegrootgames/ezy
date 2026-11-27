@@ -1,4 +1,3 @@
-# The classic first program: greet the world, then the user.
 say "Hello, world!"
 
 ask name "What is your name? "

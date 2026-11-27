@@ -1,6 +1,3 @@
-# Functions let you name a piece of work and reuse it.
-
-# A function that just does something (prints a greeting):
 make greet with person
     say "Hi " + person + ", great to see you!"
 

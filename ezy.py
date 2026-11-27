@@ -69,8 +69,6 @@ def repl():
         if line.strip() == "":
             continue
 
-        # If this line opens a block, gather indented continuation lines until
-        # the user enters a blank line.
         source_lines = [line]
         if _starts_block(line):
             while True:

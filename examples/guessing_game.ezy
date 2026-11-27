@@ -1,4 +1,3 @@
-# A number guessing game. Ezy picks a secret number and you try to find it.
 let secret be random with 1, 10
 let guesses be 0
 let found be no

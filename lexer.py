@@ -11,16 +11,15 @@ KEYWORDS = {
     "yes", "no", "true", "false",
 }
 
-# Single-character operators / punctuation.
 SYMBOLS = {"+", "-", "*", "/", "(", ")", ","}
 
 
 class Token:
     def __init__(self, kind, value, line, col):
-        self.kind = kind      # e.g. "KEYWORD", "NAME", "NUMBER", "STRING", ...
-        self.value = value    # the actual text / parsed value
-        self.line = line      # 1-based line number, used for friendly errors
-        self.col = col        # 1-based column number
+        self.kind = kind
+        self.value = value
+        self.line = line
+        self.col = col
 
     def __repr__(self):
         return f"Token({self.kind}, {self.value!r}, line={self.line})"
@@ -29,15 +28,12 @@ class Token:
 def tokenize(source):
     """Turn an Ezy program (a string) into a list of Token objects."""
     tokens = []
-    indent_stack = [0]            # column widths of currently open blocks
-    # Many Windows editors save a "byte order mark" at the very start of a
-    # file. Quietly drop it so beginners never have to know it exists.
+    indent_stack = [0]            
     source = source.lstrip("﻿")
     source = source.replace("\r\n", "\n").replace("\r", "\n")
     lines = source.split("\n")
 
     for line_no, raw_line in enumerate(lines, start=1):
-        # --- Measure indentation, expanding tabs to a tab-stop of 8. ---
         col = 0
         i = 0
         while i < len(raw_line) and raw_line[i] in " \t":
@@ -48,13 +44,9 @@ def tokenize(source):
             i += 1
 
         rest = raw_line[i:]
-
-        # Skip blank lines and full-line comments entirely: they have no
-        # tokens and should not affect indentation.
         if rest == "" or rest.startswith("#"):
             continue
 
-        # --- Emit INDENT / DEDENT based on how this line's indent compares. ---
         if col > indent_stack[-1]:
             indent_stack.append(col)
             tokens.append(Token("INDENT", None, line_no, 1))
@@ -71,12 +63,9 @@ def tokenize(source):
                          "spacing. Try lining this line up with the ones around it.",
                 )
 
-        # --- Tokenize the rest of the line, character by character. ---
         _tokenize_line(rest, line_no, i + 1, tokens)
 
         tokens.append(Token("NEWLINE", None, line_no, len(raw_line) + 1))
-
-    # Close any blocks still open at end of file.
     while len(indent_stack) > 1:
         indent_stack.pop()
         tokens.append(Token("DEDENT", None, len(lines), 1))
@@ -93,30 +82,25 @@ def _tokenize_line(text, line_no, start_col, tokens):
         ch = text[i]
         col = start_col + i
 
-        # Whitespace between tokens.
         if ch in " \t":
             i += 1
             continue
 
-        # Comment to end of line.
         if ch == "#":
             break
 
-        # Strings.
         if ch == '"':
             value, length = _read_string(text, i, line_no)
             tokens.append(Token("STRING", value, line_no, col))
             i += length
             continue
 
-        # Numbers (integer or decimal).
         if ch.isdigit() or (ch == "." and i + 1 < n and text[i + 1].isdigit()):
             value, length = _read_number(text, i, line_no)
             tokens.append(Token("NUMBER", value, line_no, col))
             i += length
             continue
 
-        # Words: keywords, booleans, or names.
         if ch.isalpha() or ch == "_":
             j = i
             while j < n and (text[j].isalnum() or text[j] == "_"):
@@ -129,13 +113,11 @@ def _tokenize_line(text, line_no, start_col, tokens):
             i = j
             continue
 
-        # Symbols / operators.
         if ch in SYMBOLS:
             tokens.append(Token("OP", ch, line_no, col))
             i += 1
             continue
 
-        # Anything else is a character Ezy doesn't understand.
         raise EzyError(
             f"I found a character I don't understand: '{ch}'.",
             line_no,
@@ -146,7 +128,7 @@ def _tokenize_line(text, line_no, start_col, tokens):
 
 def _read_string(text, start, line_no):
     """Read a "double quoted" string starting at index `start`."""
-    i = start + 1   # skip opening quote
+    i = start + 1
     chars = []
     while i < len(text):
         ch = text[i]

@@ -1,6 +1,3 @@
-# Two kinds of loop: counting a fixed number of times, and looping while
-# a condition stays true.
-
 say "Counting with 'repeat N times':"
 repeat 3 times
     say "  Loop!"

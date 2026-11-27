@@ -1,5 +1,3 @@
-# A small calculator. Type two numbers and an operation.
-
 make calculate with a, b, operation
     if operation is "+"
         give back a + b

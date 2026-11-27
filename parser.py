@@ -2,7 +2,6 @@ import ast_nodes as A
 from errors import EzyError
 
 
-# How the comparison words map onto operators. Longer phrases are checked first.
 COMPARISONS = [
     (["is", "not"], "!="),
     (["is", "bigger", "than"], ">"),
@@ -20,7 +19,6 @@ class Parser:
         self.tokens = tokens
         self.pos = 0
 
-    # ---- low-level token helpers ------------------------------------------
 
     def peek(self, offset=0):
         return self.tokens[self.pos + offset]
@@ -62,8 +60,6 @@ class Parser:
         while self.at("NEWLINE"):
             self.advance()
 
-    # ---- program structure ------------------------------------------------
-
     def parse_program(self):
         statements = []
         self.skip_newlines()
@@ -94,7 +90,6 @@ class Parser:
             self.advance()
         return statements
 
-    # ---- statements -------------------------------------------------------
 
     def parse_statement(self):
         tok = self.peek()
@@ -126,13 +121,13 @@ class Parser:
         )
 
     def parse_say(self):
-        line = self.advance().line          # 'say'
+        line = self.advance().line
         expr = self.parse_expression()
         self.end_of_statement()
         return A.Say(expr, line)
 
     def parse_ask(self):
-        line = self.advance().line          # 'ask'
+        line = self.advance().line
         name = self.expect("NAME", what="a variable name to store the answer in").value
         prompt = None
         if not self.at("NEWLINE"):
@@ -141,7 +136,7 @@ class Parser:
         return A.Ask(name, prompt, line)
 
     def parse_let(self):
-        line = self.advance().line          # 'let'
+        line = self.advance().line
         name = self.expect("NAME", what="a variable name after 'let'").value
         self.expect("KEYWORD", "be", what="the word 'be' after the variable name")
         expr = self.parse_expression()
@@ -149,7 +144,7 @@ class Parser:
         return A.Assign(name, expr, line)
 
     def parse_change(self):
-        line = self.advance().line          # 'change'
+        line = self.advance().line
         name = self.expect("NAME", what="a variable name after 'change'").value
         self.expect("KEYWORD", "to", what="the word 'to' after the variable name")
         expr = self.parse_expression()
@@ -157,7 +152,7 @@ class Parser:
         return A.Assign(name, expr, line)
 
     def parse_if(self):
-        line = self.advance().line          # 'if'
+        line = self.advance().line
         branches = []
         condition = self.parse_expression()
         body = self.parse_block()
@@ -166,9 +161,9 @@ class Parser:
         else_block = None
         self.skip_newlines()
         while self.at_keyword("otherwise"):
-            self.advance()                  # 'otherwise'
+            self.advance()
             if self.at_keyword("if"):
-                self.advance()              # 'otherwise if'
+                self.advance()
                 cond = self.parse_expression()
                 blk = self.parse_block()
                 branches.append((cond, blk))
@@ -179,7 +174,7 @@ class Parser:
         return A.If(branches, else_block, line)
 
     def parse_repeat(self):
-        line = self.advance().line          # 'repeat'
+        line = self.advance().line
         if self.at_keyword("while"):
             self.advance()
             condition = self.parse_expression()
@@ -191,7 +186,7 @@ class Parser:
         return A.RepeatTimes(count, body, line)
 
     def parse_make(self):
-        line = self.advance().line          # 'make'
+        line = self.advance().line
         name = self.expect("NAME", what="a name for your function after 'make'").value
         params = []
         if self.at_keyword("with"):
@@ -204,7 +199,7 @@ class Parser:
         return A.MakeFunc(name, params, body, line)
 
     def parse_give_back(self):
-        line = self.advance().line          # 'give'
+        line = self.advance().line
         self.expect("KEYWORD", "back", what="the word 'back' after 'give'")
         expr = None
         if not self.at("NEWLINE"):
@@ -213,7 +208,7 @@ class Parser:
         return A.GiveBack(expr, line)
 
     def parse_call_statement(self):
-        name_tok = self.advance()           # NAME
+        name_tok = self.advance()
         args = self.parse_call_args()
         self.end_of_statement()
         return A.CallStmt(name_tok.value, args, name_tok.line)
@@ -246,7 +241,6 @@ class Parser:
                      "comma, an operator, or quotes around some text?",
             )
 
-    # ---- expressions (precedence climbing) --------------------------------
 
     def parse_expression(self):
         return self.parse_or()

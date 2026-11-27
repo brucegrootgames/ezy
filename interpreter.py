@@ -54,8 +54,8 @@ class Interpreter:
     def __init__(self, input_fn=input, output_fn=print):
         self.globals = Environment()
         self.functions = {}
-        self.input_fn = input_fn        # injectable so tests can feed input
-        self.output_fn = output_fn      # injectable so tests can capture output
+        self.input_fn = input_fn
+        self.output_fn = output_fn
 
     def run(self, statements):
         for stmt in statements:
