@@ -1,14 +1,4 @@
 #!/usr/bin/env python3
-"""
-Test runner for Ezy.
-
-Runs every program in examples/ with scripted input and checks that the
-expected text shows up in the output. Run it with:
-
-    python run_tests.py
-
-It exits with status 0 if everything passes, 1 otherwise.
-"""
 
 import os
 import random

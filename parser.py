@@ -1,19 +1,3 @@
-"""
-Ezy Parser
-==========
-
-Stage 2: turn the flat list of tokens into an Abstract Syntax Tree (AST) -- a
-nested structure that captures the *meaning* of the program.
-
-For example the tokens for `let score be 10` become an Assign node holding the
-name "score" and a Literal node for 10.
-
-The parser is a hand-written "recursive descent" parser: there is roughly one
-method per grammar rule, and the methods call each other the way the grammar
-nests. Expression precedence (so that `2 + 3 * 4` means `2 + (3 * 4)`) is
-handled by layering the methods: or -> and -> not -> comparison -> +/- -> */ .
-"""
-
 import ast_nodes as A
 from errors import EzyError
 

@@ -1,23 +1,6 @@
 #!/usr/bin/env python3
-"""
-Ezy -- a tiny, friendly programming language for absolute beginners.
-
-Usage:
-    python ezy.py program.ezy     # run a program file
-    python ezy.py                 # start the interactive REPL
-
-This file ties the three stages together:
-    1. lexer.tokenize   -> tokens
-    2. parser.parse     -> AST
-    3. interpreter.run  -> runs it
-
-It also owns all the friendly error printing.
-"""
-
 import sys
 
-# Make sure text (friendly errors, anything a program prints) shows up even on
-# terminals whose default encoding can't handle accents or emoji.
 for _stream in (sys.stdout, sys.stderr):
     try:
         _stream.reconfigure(encoding="utf-8", errors="replace")

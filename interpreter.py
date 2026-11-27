@@ -1,23 +1,3 @@
-"""
-Ezy Interpreter
-===============
-
-Stage 3: walk the AST and actually run the program.
-
-The interpreter keeps an "environment" -- a dictionary of variable names to
-values -- and a separate table of user-defined functions. It visits each node
-and does the right thing: a Say node prints, an Assign node stores a value, an
-If node checks a condition and runs one branch, and so on.
-
-Ezy values map onto Python values directly:
-    number  -> int or float
-    text    -> str
-    boolean -> bool
-
-All the careful, beginner-friendly checking (like "you can't add a number to
-text") lives here.
-"""
-
 import random
 
 import ast_nodes as A
@@ -81,7 +61,6 @@ class Interpreter:
         for stmt in statements:
             self.exec_stmt(stmt, self.globals)
 
-    # ---- statements -------------------------------------------------------
 
     def exec_block(self, statements, env):
         for stmt in statements:
@@ -149,7 +128,6 @@ class Interpreter:
     def _exec_CallStmt(self, node, env):
         self.call_function(node.name, node.args, env, node.line)
 
-    # ---- expressions ------------------------------------------------------
 
     def eval(self, node, env):
         method = getattr(self, "_eval_" + type(node).__name__)
@@ -185,8 +163,7 @@ class Interpreter:
         return self.apply_binop(node.op, left, right, node.line)
 
     def apply_binop(self, op, left, right, line):
-        if op == "+":
-            # Both numbers -> add. Both text -> join. Otherwise, a friendly nudge.
+        if op == "+":.
             if _is_number(left) and _is_number(right):
                 return left + right
             if isinstance(left, str) and isinstance(right, str):
@@ -200,7 +177,6 @@ class Interpreter:
                      'into text first, e.g.  "Score: " + text of score',
             )
 
-        # The remaining operators are number-only.
         if not (_is_number(left) and _is_number(right)):
             raise EzyError(
                 f"You can only use '{op}' with numbers, but you used it with "
@@ -220,7 +196,6 @@ class Interpreter:
                     hint="Make sure the number you divide by is never 0.",
                 )
             result = left / right
-            # Keep whole-number results looking like whole numbers.
             return int(result) if result == int(result) else result
         raise EzyError(f"Unknown operator '{op}'.", line)
 
@@ -234,7 +209,6 @@ class Interpreter:
         if op == "!=":
             return not _equal(left, right)
 
-        # Ordering comparisons need two values of the same comparable kind.
         if _is_number(left) and _is_number(right):
             pass
         elif isinstance(left, str) and isinstance(right, str):
@@ -290,7 +264,6 @@ class Interpreter:
     def _eval_Call(self, node, env):
         return self.call_function(node.name, node.args, env, node.line)
 
-    # ---- function calls ---------------------------------------------------
 
     def call_function(self, name, arg_nodes, env, line):
         if name == "random":
@@ -336,7 +309,6 @@ class Interpreter:
         return random.randint(int(low), int(high))
 
 
-# ---- value helpers --------------------------------------------------------
 
 def _is_number(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool)
@@ -348,7 +320,6 @@ def _looks_like_int(text):
 
 
 def _equal(a, b):
-    # Don't let Python treat True == 1; keep beginner types distinct.
     if isinstance(a, bool) or isinstance(b, bool):
         return a is b
     return a == b

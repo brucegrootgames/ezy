@@ -1,18 +1,3 @@
-"""
-Friendly errors for Ezy.
-
-Every problem the interpreter can hit is reported as an EzyError. The whole
-point of Ezy is to be kind to beginners, so an EzyError carries:
-
-  * a plain-English description of *what* went wrong,
-  * the line number where it happened, and
-  * an optional `hint` suggesting *how* to fix it.
-
-`ezy.py` catches these and prints them nicely instead of showing a scary
-Python traceback.
-"""
-
-
 class EzyError(Exception):
     def __init__(self, message, line=None, hint=None):
         super().__init__(message)

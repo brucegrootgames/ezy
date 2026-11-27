@@ -1,21 +1,8 @@
-"""
-AST node definitions for Ezy.
-
-Stage 2 (the parser) builds a tree out of these little classes. Each node is a
-dumb data container -- it just remembers its parts and the line it came from
-(so we can show good error messages later). Stage 3 (the interpreter) walks the
-tree and actually *does* things.
-
-We keep the nodes as plain classes for readability.
-"""
-
-
 class Node:
     """Base class so every node can carry a line number."""
     line = None
 
 
-# ----- Statements -----------------------------------------------------------
 
 class Say(Node):
     def __init__(self, expr, line):
@@ -35,7 +22,6 @@ class Assign(Node):
 
 class If(Node):
     def __init__(self, branches, else_block, line):
-        # branches: list of (condition_expr, list_of_statements)
         self.branches, self.else_block, self.line = branches, else_block, line
 
 
@@ -65,7 +51,6 @@ class CallStmt(Node):
         self.name, self.args, self.line = name, args, line
 
 
-# ----- Expressions ----------------------------------------------------------
 
 class Literal(Node):
     """A number, piece of text, or boolean written directly in the source."""

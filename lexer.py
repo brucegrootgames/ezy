@@ -1,25 +1,6 @@
-"""
-Ezy Lexer
-=========
-
-Stage 1 of the interpreter: turn raw source text into a flat list of *tokens*.
-
-A token is just a small labelled chunk of the program, e.g. the text `say`
-becomes a KEYWORD token and `"Hello"` becomes a STRING token. Working with
-tokens is much easier than working with raw characters, because the parser
-(stage 2) can then think in terms of words instead of letters.
-
-The only tricky part is indentation. Like Python, Ezy uses indentation to mark
-blocks. We track the current indentation on a stack and emit special INDENT and
-DEDENT tokens whenever it changes. We are *forgiving* about tabs vs spaces by
-expanding tabs to the next multiple of 8 columns before measuring.
-"""
-
 from errors import EzyError
 
 
-# Words that have special meaning. Everything else that looks like a word is
-# treated as a NAME (a variable or function name).
 KEYWORDS = {
     "say", "ask", "let", "be", "change", "to",
     "if", "otherwise", "repeat", "times", "while",
