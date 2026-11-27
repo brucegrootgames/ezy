@@ -156,7 +156,7 @@ def _read_number(text, start, line_no):
     while i < len(text) and (text[i].isdigit() or text[i] == "."):
         if text[i] == ".":
             if seen_dot:
-                break          # a second dot ends the number
+                break
             seen_dot = True
         i += 1
     raw = text[start:i]
