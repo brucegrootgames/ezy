@@ -163,7 +163,7 @@ class Interpreter:
         return self.apply_binop(node.op, left, right, node.line)
 
     def apply_binop(self, op, left, right, line):
-        if op == "+":.
+        if op == "+":
             if _is_number(left) and _is_number(right):
                 return left + right
             if isinstance(left, str) and isinstance(right, str):
